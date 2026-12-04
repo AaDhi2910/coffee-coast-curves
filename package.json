@@ -1,0 +1,13 @@
+{
+  "name": "coffee-coast-curves",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static motorcycle trip journal and planner.",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4"
+  }
+}
