@@ -344,16 +344,7 @@ const DAYS = [
 const MAP_EMBEDS = [
   {
     label: "Full Trip",
-    routes: [
-      {
-        label: "Days 1–6 · Chennai to Sakleshpur",
-        src: "https://www.google.com/maps/dir/Chennai,+Tamil+Nadu/Bengaluru,+Karnataka/Bylakuppe,+Karnataka/Madikeri,+Karnataka/Mangaluru,+Karnataka/Sakleshpur,+Karnataka?output=embed"
-      },
-      {
-        label: "Days 7–8 · Sakleshpur to Bengaluru to Chennai",
-        src: "https://www.google.com/maps/dir/Sakleshpur,+Karnataka/Bengaluru,+Karnataka/Chennai,+Tamil+Nadu?output=embed"
-      }
-    ]
+    src: "https://maps.google.com/maps?saddr=Chennai,+Tamil+Nadu&daddr=Bengaluru,+Karnataka+to:Madikeri,+Karnataka+to:Mangaluru,+Karnataka+to:Sakleshpur,+Karnataka+to:Bengaluru,+Karnataka+to:Chennai,+Tamil+Nadu&dirflg=d&output=embed"
   },
   {
     label: "D1: CHE→BLR",

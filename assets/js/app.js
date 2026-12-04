@@ -92,18 +92,21 @@ function renderMapTabs() {
 
 function selectDay(index, scroll = false) {
   setActive($$(".day-pill"), index);
+  syncJournalIndex(index);
   renderMap(index + 1);
   $("#currentDayNumber").textContent = String(index + 1).padStart(2, "0");
 
-  const card = document.getElementById(`dc-${index}`);
-  const carousel = $("#dayCards");
-  carousel.scrollTo({
-    left: card.offsetLeft - carousel.offsetLeft,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-  });
-
   if (scroll) {
-    $("#journey").scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = $("#journey");
+    if (window.__cccLenis && !reduceMotion) {
+      window.__cccLenis.scrollTo(target, { offset: -12 });
+    } else {
+      target.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }
   }
 }
 
@@ -165,6 +168,8 @@ function appendRoute(body, day) {
 }
 
 function appendSchedule(body, day) {
+  const wrap = make("section", { className: "schedule-block" });
+  wrap.append(make("h4", { className: "journal-block-title", text: "Timeline" }));
   const list = make("ul", { className: "schedule-list" });
   day.schedule.forEach((entry) => {
     const item = make("li", { className: "schedule-item" });
@@ -175,15 +180,16 @@ function appendSchedule(body, day) {
     item.append(make("time", { className: "schedule-time", text: entry.t }), description);
     list.append(item);
   });
-  body.append(list);
+  wrap.append(list);
+  body.append(wrap);
 }
 
 function appendFood(body, day) {
   const section = make("section", { className: "food-section" });
-  section.append(make("h4", { text: "Food notes" }));
-  day.food.forEach((food) =>
-    section.append(make("div", { className: "food-item", text: `• ${food}` }))
-  );
+  section.append(make("h4", { className: "journal-block-title", text: "Food notes" }));
+  const list = make("ul", { className: "food-list" });
+  day.food.forEach((food) => list.append(make("li", { className: "food-item", text: food })));
+  section.append(list);
   body.append(section);
 }
 
@@ -215,7 +221,12 @@ function appendBooking(body, booking) {
 
 function appendStay(body, day) {
   const section = make("section", { className: "stay-row" });
-  section.append(make("h4", { text: day.bookings.length ? `Stay · ${day.stay}` : day.stay }));
+  section.append(
+    make("h4", {
+      className: "journal-block-title",
+      text: day.bookings.length ? `Stay · ${day.stay}` : day.stay
+    })
+  );
   day.bookings.forEach((booking) => appendBooking(section, booking));
   body.append(section);
 }
@@ -233,74 +244,101 @@ function appendMapLink(body, day) {
 function createDayCard(day, index) {
   const article = make("article", {
     id: `dc-${index}`,
-    className: `day-card${index === 0 ? " open" : ""}`
+    className: `day-card${index === 0 ? " open" : ""}`,
+    attrs: { "aria-labelledby": `day-title-${index}` }
   });
-  const header = make("button", {
-    className: "day-header",
-    attrs: {
-      type: "button",
-      "aria-expanded": String(index === 0),
-      "aria-controls": `day-panel-${index}`
-    }
-  });
-  const heading = make("span", { className: "day-header-text" });
+  if (index !== 0) article.setAttribute("hidden", "");
+
+  const header = make("header", { className: "day-header" });
+  const heading = make("div", { className: "day-header-text" });
   heading.append(
-    make("h3", { text: day.title }),
+    make("h3", { id: `day-title-${index}`, text: day.title }),
     make("span", { className: "meta", text: `${day.date} · ${day.km} km · ${day.hrs}` })
   );
   header.append(
-    make("span", { className: "day-num", text: `D${day.day}` }),
+    make("span", { className: "day-num", text: String(day.day).padStart(2, "0") }),
     heading,
-    make("span", { className: "day-badge", text: day.tag }),
-    make("span", { className: "day-chevron", text: "↓", attrs: { "aria-hidden": "true" } })
+    make("span", { className: "day-badge", text: day.tag })
   );
 
   const body = make("div", {
     id: `day-panel-${index}`,
     className: "day-body"
   });
-  appendRoute(body, day);
-  appendSchedule(body, day);
-  appendFood(body, day);
-  appendStay(body, day);
-  appendMapLink(body, day);
-  header.addEventListener("click", () => toggleDay(index));
+  const page = make("div", { className: "day-page" });
+  const facts = make("div", { className: "day-facts" });
+  [
+    ["Distance", `${day.km} km`],
+    ["Saddle time", day.hrs],
+    ["Date", day.date]
+  ].forEach(([label, value]) => {
+    const fact = make("div", { className: "day-fact" });
+    fact.append(make("span", { text: label }), make("strong", { text: value }));
+    facts.append(fact);
+  });
+  page.append(facts);
+  appendRoute(page, day);
+  appendSchedule(page, day);
+  const notes = make("div", { className: "day-notes" });
+  appendFood(notes, day);
+  appendStay(notes, day);
+  page.append(notes);
+  appendMapLink(page, day);
+  body.append(page);
   article.append(header, body);
   return article;
+}
+
+function renderJournalIndex() {
+  const index = $("#journalIndex");
+  if (!index) return;
+  currentTrip.days.forEach((day, dayIndex) => {
+    const item = make("li");
+    const button = make("button", {
+      className: `journal-index-btn${dayIndex === 0 ? " is-active" : ""}`,
+      attrs: { type: "button" }
+    });
+    if (dayIndex === 0) button.setAttribute("aria-current", "page");
+    button.append(
+      make("span", { className: "journal-index-num", text: String(day.day).padStart(2, "0") }),
+      make("span", {
+        className: "journal-index-copy",
+        text: day.title.split("→")[0].trim()
+      }),
+      make("span", { className: "journal-index-km", text: `${day.km} km` })
+    );
+    button.addEventListener("click", () => {
+      openDay(dayIndex);
+      selectDay(dayIndex, true);
+    });
+    item.append(button);
+    index.append(item);
+  });
+}
+
+function syncJournalIndex(activeIndex) {
+  $$(".journal-index-btn").forEach((button, index) => {
+    const active = index === activeIndex;
+    button.classList.toggle("is-active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
 }
 
 function renderDays() {
   const fragment = document.createDocumentFragment();
   currentTrip.days.forEach((day, index) => fragment.append(createDayCard(day, index)));
   $("#dayCards").append(fragment);
+  renderJournalIndex();
 }
 
 function openDay(index) {
   $$(".day-card").forEach((dayCard, dayIndex) => {
-    if (dayIndex === index) return;
-    dayCard.classList.remove("open");
-    $(".day-header", dayCard).setAttribute("aria-expanded", "false");
+    const active = dayIndex === index;
+    dayCard.classList.toggle("open", active);
+    if (active) dayCard.removeAttribute("hidden");
+    else dayCard.setAttribute("hidden", "");
   });
-
-  const card = document.getElementById(`dc-${index}`);
-  const header = $(".day-header", card);
-  card.classList.add("open");
-  header.setAttribute("aria-expanded", "true");
-}
-
-function toggleDay(index) {
-  const card = document.getElementById(`dc-${index}`);
-  const header = $(".day-header", card);
-  const wasOpen = card.classList.contains("open");
-
-  if (wasOpen) {
-    card.classList.remove("open");
-    header.setAttribute("aria-expanded", "false");
-    return;
-  }
-
-  openDay(index);
-  selectDay(index);
 }
 
 function allBookings() {
@@ -369,17 +407,40 @@ function updateBookingTracker() {
 
   const summary = $("#bookingSummary");
   summary.replaceChildren();
-  bookings.forEach((booking) => {
+  bookings.forEach((booking, index) => {
     const fields = bookingFields(booking);
     const done = fields.checked.checked;
+    const kind = /raft|party|dinner|ticket|activity/i.test(booking.label) ? "Ticket" : "Stay";
     const item = make("button", {
       className: `booking-summary-item${done ? " is-done" : ""}`,
-      text: `${done ? "✓" : "○"} ${booking.label}${fields.name.value ? ` · ${fields.name.value}` : ""}`,
       attrs: {
         type: "button",
         "aria-label": `Edit ${booking.label}`
       }
     });
+    const main = make("span", { className: "booking-ticket-main" });
+    main.append(
+      make("span", { className: "booking-ticket-kind", text: kind }),
+      make("span", {
+        className: "booking-ticket-title",
+        text: booking.label
+      }),
+      make("span", {
+        className: "booking-ticket-meta",
+        text: fields.name.value || (done ? "Confirmed" : "Awaiting details")
+      })
+    );
+    item.append(
+      make("span", {
+        className: "booking-ticket-index",
+        text: String(index + 1).padStart(2, "0")
+      }),
+      main,
+      make("span", {
+        className: "booking-ticket-stamp",
+        text: done ? "Booked" : "Open"
+      })
+    );
     item.addEventListener("click", () => goToBooking(booking.id));
     summary.append(item);
   });
@@ -544,10 +605,31 @@ async function copyTripBrief() {
   }
 }
 
+function bindDeskTabs() {
+  const desk = $(".desk-surface");
+  if (!desk) return;
+
+  const tabs = $$(".desk-tab", desk);
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const panel = tab.dataset.deskTab;
+      if (!panel) return;
+      desk.dataset.deskPanel = panel;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    });
+  });
+}
+
 function initialise() {
   $("#currentDayNumber").textContent = "01";
-  $(".journey-controls p").lastChild.textContent =
-    ` / ${String(currentTrip.metrics.days).padStart(2, "0")}`;
+  const dayTotal = $(".day-total");
+  if (dayTotal) {
+    dayTotal.textContent = `/ ${String(currentTrip.days.length).padStart(2, "0")}`;
+  }
   renderMapTabs();
   renderDayNav();
   renderDays();
@@ -555,6 +637,7 @@ function initialise() {
   bindBookings();
   bindCalculator();
   renderChecklist();
+  bindDeskTabs();
   $("#waBox").textContent = currentTrip.shareText;
   $(".copy-btn").addEventListener("click", copyTripBrief);
 }
