@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="An eight-day motorcycle journal from Chennai through Karnataka's coffee country, coast and Western Ghats."
@@ -139,140 +139,161 @@
       </section>
 
       <section class="journey-section" id="journey" aria-labelledby="journey-title">
-        <div class="journey-intro">
-          <p class="eyebrow">The field journal</p>
-          <h2 id="journey-title">Day by day,<br />turn by turn.</h2>
-          <p>
-            Open each entry for the day’s route, timings, food stops and stays. The practical bits
-            are kept close to the story.
-          </p>
-        </div>
-        <div class="journey-controls" aria-label="Journal carousel controls">
-          <p><span id="currentDayNumber">01</span> / 08</p>
-          <div>
-            <button
-              class="carousel-button"
-              id="previousDay"
-              type="button"
-              aria-label="Previous day"
-            >
-              ←
-            </button>
-            <button class="carousel-button" id="nextDay" type="button" aria-label="Next day">
-              →
-            </button>
+        <div class="journey-shell">
+          <div class="section-heading journey-heading">
+            <div>
+              <p class="eyebrow">The field journal</p>
+              <h2 id="journey-title">Day by day,<br />turn by turn.</h2>
+            </div>
+            <p>
+              Open each entry for the day’s route, timings, food stops and stays. The practical bits
+              stay close to the story.
+            </p>
           </div>
+
+          <div class="journey-controls" aria-label="Journal navigation">
+            <p>Day <span id="currentDayNumber">01</span> <span class="day-total">/ 08</span></p>
+            <div class="journey-arrows">
+              <button
+                class="carousel-button"
+                id="previousDay"
+                type="button"
+                aria-label="Previous day"
+              >
+                ←
+              </button>
+              <button class="carousel-button" id="nextDay" type="button" aria-label="Next day">
+                →
+              </button>
+            </div>
+          </div>
+
+          <div class="days-container" id="dayCards" aria-label="Day-by-day journal"></div>
         </div>
-        <div class="days-container" id="dayCards" aria-label="Day-by-day journal carousel"></div>
       </section>
 
       <section class="planner" id="plan" aria-labelledby="plan-title">
-        <div class="section-heading planner-heading">
-          <div>
-            <p class="eyebrow">Before we leave</p>
-            <h2 id="plan-title">The practical desk</h2>
+        <div class="planner-shell">
+          <div class="section-heading planner-heading">
+            <div>
+              <p class="eyebrow">Before we leave</p>
+              <h2 id="plan-title">The practical desk</h2>
+            </div>
+            <p>Bookings, money and kit—saved on this device while the plan comes together.</p>
           </div>
-          <p>Bookings, money and kit—all saved on this device while the plan comes together.</p>
-        </div>
 
-        <div class="planner-grid">
-          <article class="tool-card booking-card" id="bookings-sec">
-            <div class="tool-heading">
-              <span class="tool-number">01</span>
-              <div>
-                <p class="eyebrow">Reservations</p>
-                <h3>Booking board</h3>
-              </div>
-            </div>
-            <div class="tracker-head">
-              <span id="trackerLabel">0 / 0 booked</span>
-              <span id="trackerPercent">0%</span>
-            </div>
-            <div
-              class="tracker-bar"
-              role="progressbar"
-              aria-label="Booking completion"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="0"
-            >
-              <div class="tracker-fill" id="trackerFill"></div>
-            </div>
-            <div id="bookingSummary" class="booking-summary"></div>
-          </article>
+          <nav class="desk-rail" aria-label="Practical desk sections">
+            <a href="#bookings-sec"><span>01</span> Bookings</a>
+            <a href="#calc-sec"><span>02</span> Budget</a>
+            <a href="#checklist-sec"><span>03</span> Packing</a>
+            <a href="#wa-sec"><span>04</span> Brief</a>
+          </nav>
 
-          <article class="tool-card budget-card" id="calc-sec">
-            <div class="tool-heading">
-              <span class="tool-number">02</span>
-              <div>
-                <p class="eyebrow">Shared costs</p>
-                <h3>Fuel & budget</h3>
+          <div class="planner-desk">
+            <article class="desk-panel booking-card" id="bookings-sec">
+              <header class="desk-panel-head">
+                <span class="tool-number">01</span>
+                <div>
+                  <p class="eyebrow">Reservations</p>
+                  <h3>Booking board</h3>
+                </div>
+              </header>
+              <div class="tracker-head">
+                <span id="trackerLabel">0 / 0 booked</span>
+                <span id="trackerPercent">0%</span>
               </div>
-            </div>
-            <div class="calc-grid">
-              <label class="calc-field"
-                >Bike preset
-                <select id="bikePreset">
-                  <option value="">Custom mileage</option>
-                </select>
-              </label>
-              <label class="calc-field"
-                >Mileage <span>km/l</span
-                ><input type="number" id="calcMil" value="35" min="10" max="80"
-              /></label>
-              <label class="calc-field"
-                >Petrol price <span>₹/l</span><input type="number" id="calcPet" value="102" min="1"
-              /></label>
-              <label class="calc-field"
-                >Riders<input type="number" id="calcRiders" value="4" min="1" max="10"
-              /></label>
-              <label class="calc-field"
-                >Bikes<input type="number" id="calcBikes" value="4" min="1" max="10"
-              /></label>
-              <label class="calc-field"
-                >Stay / night <span>₹</span><input type="number" id="calcStay" value="2500" min="0"
-              /></label>
-              <label class="calc-field"
-                >Food / day / person <span>₹</span
-                ><input type="number" id="calcFood" value="800" min="0"
-              /></label>
-            </div>
-            <div class="calc-result" id="calcResult" aria-live="polite"></div>
-          </article>
+              <div
+                class="tracker-bar"
+                role="progressbar"
+                aria-label="Booking completion"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="tracker-fill" id="trackerFill"></div>
+              </div>
+              <div id="bookingSummary" class="booking-summary"></div>
+            </article>
 
-          <article class="tool-card checklist-card" id="checklist-sec">
-            <div class="tool-heading">
-              <span class="tool-number">03</span>
-              <div>
-                <p class="eyebrow">Pack light</p>
-                <h3>Rider checklist</h3>
+            <article class="desk-panel budget-card" id="calc-sec">
+              <header class="desk-panel-head">
+                <span class="tool-number">02</span>
+                <div>
+                  <p class="eyebrow">Shared costs</p>
+                  <h3>Fuel & budget</h3>
+                </div>
+              </header>
+              <div class="calc-grid">
+                <label class="calc-field"
+                  >Bike preset
+                  <select id="bikePreset">
+                    <option value="">Custom mileage</option>
+                  </select>
+                </label>
+                <label class="calc-field"
+                  >Mileage <span>km/l</span
+                  ><input type="number" id="calcMil" value="35" min="10" max="80"
+                /></label>
+                <label class="calc-field"
+                  >Petrol price <span>₹/l</span
+                  ><input type="number" id="calcPet" value="102" min="1"
+                /></label>
+                <label class="calc-field"
+                  >Riders<input type="number" id="calcRiders" value="4" min="1" max="10"
+                /></label>
+                <label class="calc-field"
+                  >Bikes<input type="number" id="calcBikes" value="4" min="1" max="10"
+                /></label>
+                <label class="calc-field"
+                  >Stay / night <span>₹</span
+                  ><input type="number" id="calcStay" value="2500" min="0"
+                /></label>
+                <label class="calc-field"
+                  >Food / day / person <span>₹</span
+                  ><input type="number" id="calcFood" value="800" min="0"
+                /></label>
               </div>
-            </div>
-            <div class="checklist-meta">
-              <span id="checklistProgress">0 of 24 packed</span
-              ><button class="text-button" id="clearChecklist" type="button">Clear all</button>
-            </div>
-            <ul class="checklist" id="checklist"></ul>
-          </article>
+              <div class="calc-result" id="calcResult" aria-live="polite"></div>
+            </article>
 
-          <article class="tool-card share-card" id="wa-sec">
-            <div class="tool-heading">
-              <span class="tool-number">04</span>
-              <div>
-                <p class="eyebrow">Send to the crew</p>
-                <h3>Trip brief</h3>
+            <article class="desk-panel checklist-card" id="checklist-sec">
+              <header class="desk-panel-head">
+                <span class="tool-number">03</span>
+                <div>
+                  <p class="eyebrow">Pack light</p>
+                  <h3>Rider checklist</h3>
+                </div>
+                <div class="checklist-meta">
+                  <span id="checklistProgress">0 of 24 packed</span>
+                  <button class="text-button" id="clearChecklist" type="button">Clear all</button>
+                </div>
+              </header>
+              <ul class="checklist" id="checklist"></ul>
+            </article>
+
+            <article class="desk-panel share-card" id="wa-sec">
+              <div class="share-copy">
+                <header class="desk-panel-head">
+                  <span class="tool-number">04</span>
+                  <div>
+                    <p class="eyebrow">Send to the crew</p>
+                    <h3>Trip brief</h3>
+                  </div>
+                </header>
+                <p class="share-intro">
+                  A ready-to-send summary with the route, stays and important reminders.
+                </p>
+                <details class="message-preview">
+                  <summary>Preview the full message</summary>
+                  <pre class="wa-box" id="waBox"></pre>
+                </details>
               </div>
-            </div>
-            <p class="share-intro">
-              A ready-to-send summary with the route, stays and important reminders.
-            </p>
-            <details class="message-preview">
-              <summary>Preview the full message</summary>
-              <pre class="wa-box" id="waBox"></pre>
-            </details>
-            <button class="primary-button copy-btn" type="button">Copy trip brief</button>
-            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-          </article>
+              <div class="share-actions">
+                <button class="primary-button copy-btn" type="button">Copy trip brief</button>
+                <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 

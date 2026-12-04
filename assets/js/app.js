@@ -96,14 +96,19 @@ function selectDay(index, scroll = false) {
   $("#currentDayNumber").textContent = String(index + 1).padStart(2, "0");
 
   const card = document.getElementById(`dc-${index}`);
-  const carousel = $("#dayCards");
-  carousel.scrollTo({
-    left: card.offsetLeft - carousel.offsetLeft,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-  });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (card) {
+    card.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "nearest"
+    });
+  }
 
   if (scroll) {
-    $("#journey").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#journey").scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
   }
 }
 
@@ -374,7 +379,7 @@ function updateBookingTracker() {
     const done = fields.checked.checked;
     const item = make("button", {
       className: `booking-summary-item${done ? " is-done" : ""}`,
-      text: `${done ? "✓" : "○"} ${booking.label}${fields.name.value ? ` · ${fields.name.value}` : ""}`,
+      text: `${booking.label}${fields.name.value ? ` · ${fields.name.value}` : ""}`,
       attrs: {
         type: "button",
         "aria-label": `Edit ${booking.label}`
@@ -546,8 +551,10 @@ async function copyTripBrief() {
 
 function initialise() {
   $("#currentDayNumber").textContent = "01";
-  $(".journey-controls p").lastChild.textContent =
-    ` / ${String(currentTrip.metrics.days).padStart(2, "0")}`;
+  const dayTotal = $(".day-total");
+  if (dayTotal) {
+    dayTotal.textContent = `/ ${String(currentTrip.days.length).padStart(2, "0")}`;
+  }
   renderMapTabs();
   renderDayNav();
   renderDays();

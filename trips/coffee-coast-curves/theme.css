@@ -74,6 +74,13 @@ a,
 input,
 select {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 :focus-visible {
@@ -144,7 +151,9 @@ select {
 /* ── Hero ── */
 .hero {
   position: relative;
-  min-height: max(760px, 100dvh);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -230,12 +239,17 @@ select {
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 2;
   width: var(--page);
   margin: 0 auto;
+  flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
-  gap: clamp(48px, 9vw, 140px);
-  padding: clamp(64px, 9vw, 118px) 0 190px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.7fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-content: center;
+  align-items: end;
+  padding: clamp(40px, 6vw, 72px) 0 clamp(220px, 28vh, 280px);
 }
 
 .hero-copy h1,
@@ -275,11 +289,11 @@ h3 {
 }
 
 .hero-copy h1 {
-  margin: 22px 0 26px;
+  margin: 18px 0 20px;
   max-width: 780px;
-  font-size: clamp(4.4rem, 10vw, 8.8rem);
-  line-height: 0.78;
-  letter-spacing: -0.065em;
+  font-size: clamp(3.8rem, 9vw, 7.6rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
   text-wrap: balance;
 }
 
@@ -300,21 +314,26 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 28px;
-  margin-top: 28px;
+  gap: 14px 22px;
+  margin-top: 24px;
 }
 
 .hero-note {
+  position: relative;
+  z-index: 2;
   align-self: end;
-  padding: 28px 0 10px;
+  width: 100%;
+  max-width: 360px;
+  justify-self: end;
+  padding: 22px 0 0;
   border-top: 3px solid var(--ink);
-  transform: rotate(1deg);
+  background: linear-gradient(180deg, rgba(241, 234, 220, 0.92), rgba(241, 234, 220, 0.72));
   animation: note-settle 900ms var(--ease) both;
 }
 
 .note-quote {
-  margin: 14px 0 28px;
-  font: 600 1.7rem/1.15 var(--serif);
+  margin: 12px 0 22px;
+  font: 600 clamp(1.35rem, 2.4vw, 1.65rem)/1.18 var(--serif);
   letter-spacing: -0.02em;
 }
 
@@ -322,7 +341,7 @@ h3 {
   margin: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 12px 18px;
 }
 
 .trip-facts div {
@@ -350,8 +369,9 @@ h3 {
 
 .hero-landscape {
   position: absolute;
+  z-index: 1;
   inset: auto 0 0;
-  height: 268px;
+  height: clamp(180px, 24vh, 240px);
   pointer-events: none;
 }
 
@@ -383,8 +403,7 @@ h3 {
 
 /* ── Sections ── */
 main > section {
-  min-height: 100dvh;
-  padding: clamp(80px, 10vw, 140px) 0;
+  padding: clamp(64px, 8vw, 110px) 0;
 }
 
 .route-section,
@@ -396,18 +415,18 @@ main > section {
 
 .section-heading {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 50px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(24px, 4vw, 48px);
   align-items: end;
-  margin-bottom: 58px;
+  margin-bottom: clamp(36px, 5vw, 52px);
 }
 
 .section-heading h2,
 .journey-intro h2 {
-  margin: 12px 0 0;
-  font-size: clamp(2.7rem, 6vw, 5.2rem);
-  line-height: 0.94;
-  letter-spacing: -0.045em;
+  margin: 10px 0 0;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -605,6 +624,7 @@ main > section {
 /* ── Journey ── */
 .journey-section {
   position: relative;
+  min-height: 100dvh;
   background: var(--ink);
   color: var(--paper);
   overflow: hidden;
@@ -620,59 +640,53 @@ main > section {
   pointer-events: none;
 }
 
-.journey-intro,
-.days-container,
-.journey-controls {
+.journey-shell {
   position: relative;
   width: var(--page);
-  margin: auto;
+  margin: 0 auto;
 }
 
-.journey-intro {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr 0.65fr;
-  gap: 45px;
-  align-items: end;
-  margin-bottom: 72px;
+.journey-heading {
+  margin-bottom: clamp(28px, 4vw, 40px);
 }
 
-.journey-intro h2 {
-  margin: 0;
-}
-
-.journey-intro > p:last-child {
+.journey-heading > p {
   color: #b7b2a7;
-  font-size: 1.02rem;
 }
 
 .journey-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(241, 234, 220, 0.16);
   color: #aaa59a;
   font: 0.72rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .journey-controls p {
   margin: 0;
 }
 
-.journey-controls > div {
+.journey-arrows {
   display: flex;
   gap: 8px;
 }
 
 .carousel-button {
   display: grid;
-  width: 44px;
+  width: 42px;
   aspect-ratio: 1;
   place-items: center;
   border: 1px solid rgba(241, 234, 220, 0.28);
   color: var(--paper);
   background: transparent;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   transition:
     background 160ms ease,
     color 160ms ease,
@@ -687,21 +701,14 @@ main > section {
 
 .days-container {
   display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  padding-bottom: 20px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scroll-padding-inline: 0;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .day-card {
-  flex: 0 0 min(860px, 82vw);
-  align-self: flex-start;
-  border: 1px solid rgba(241, 234, 220, 0.22);
-  padding: 0 28px;
+  border: 1px solid rgba(241, 234, 220, 0.18);
+  padding: 0 22px;
   background: rgba(255, 255, 255, 0.03);
-  scroll-snap-align: start;
   transition:
     border-color 200ms ease,
     background 200ms ease;
@@ -709,17 +716,17 @@ main > section {
 
 .day-card:hover,
 .day-card.open {
-  border-color: rgba(221, 128, 103, 0.45);
+  border-color: rgba(221, 128, 103, 0.42);
   background: rgba(255, 255, 255, 0.045);
 }
 
 .day-header {
   width: 100%;
   display: grid;
-  grid-template-columns: 70px 1fr auto 26px;
-  gap: 24px;
+  grid-template-columns: 52px minmax(0, 1fr) auto 20px;
+  gap: 16px;
   align-items: center;
-  padding: 30px 0;
+  padding: 20px 0;
   color: inherit;
   background: none;
   border: 0;
@@ -737,16 +744,21 @@ main > section {
   letter-spacing: 0.08em;
 }
 
+.day-header-text {
+  min-width: 0;
+}
+
 .day-header-text h3 {
-  margin: 0 0 6px;
-  font-size: clamp(1.3rem, 3vw, 2rem);
+  margin: 0 0 4px;
+  font-size: clamp(1.15rem, 2.4vw, 1.65rem);
   letter-spacing: -0.02em;
   transition: color 160ms ease;
 }
 
 .meta {
+  display: block;
   color: #aaa59a;
-  font: 0.7rem var(--mono);
+  font: 0.7rem / 1.45 var(--mono);
 }
 
 .meta span {
@@ -754,8 +766,14 @@ main > section {
 }
 
 .day-badge {
+  justify-self: end;
+  max-width: 180px;
   color: #dd8067;
-  font: 0.7rem var(--mono);
+  font: 0.68rem / 1.3 var(--mono);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .day-chevron {
@@ -768,7 +786,8 @@ main > section {
 
 .day-body {
   display: none;
-  padding: 0 0 42px 94px;
+  padding: 0 0 28px 68px;
+  border-top: 1px solid rgba(241, 234, 220, 0.12);
 }
 
 .day-card.open .day-body {
@@ -888,68 +907,164 @@ input[type="checkbox"] {
 
 /* ── Planner ── */
 .planner {
-  padding-bottom: 150px;
+  position: relative;
+  width: 100%;
+  padding-bottom: clamp(72px, 9vw, 110px);
+  background:
+    linear-gradient(180deg, rgba(221, 208, 188, 0.28), transparent 18%),
+    radial-gradient(ellipse at 8% 12%, rgba(185, 79, 54, 0.06), transparent 34%), var(--paper);
 }
 
-.planner-grid {
+.planner::before {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 31px,
+    rgba(32, 35, 31, 0.035) 32px
+  );
+  content: "";
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.planner-shell {
+  position: relative;
+  width: var(--page);
+  margin: 0 auto;
+}
+
+.planner-heading {
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.desk-rail {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 28px;
+  border: 1px solid var(--line-strong);
+  background: rgba(250, 246, 237, 0.7);
+}
+
+.desk-rail a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  font: 600 0.86rem/1.2 var(--sans);
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.desk-rail a:last-child {
+  border-right: 0;
+}
+
+.desk-rail a span {
+  color: var(--accent);
+  font: 500 0.68rem var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.desk-rail a:hover {
+  color: var(--accent-dark);
+  background: rgba(185, 79, 54, 0.06);
+}
+
+.planner-desk {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-areas:
+    "bookings budget"
+    "checklist checklist"
+    "brief brief";
+  gap: 16px;
   align-items: start;
 }
 
-.tool-card {
-  padding: clamp(24px, 4vw, 40px);
-  border: 1px solid var(--line);
-  background: linear-gradient(165deg, rgba(250, 246, 237, 0.72), rgba(241, 234, 220, 0.35));
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
-  transition:
-    border-color 200ms ease,
-    box-shadow 200ms ease,
-    transform 220ms var(--ease);
+.booking-card {
+  grid-area: bookings;
 }
 
-.tool-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-soft);
+.budget-card {
+  grid-area: budget;
 }
 
-.budget-card,
+.checklist-card {
+  grid-area: checklist;
+}
+
 .share-card {
-  transform: translateY(55px);
+  grid-area: brief;
 }
 
-.budget-card:hover,
-.share-card:hover {
-  transform: translateY(52px);
+.desk-panel {
+  position: relative;
+  padding: clamp(22px, 3.5vw, 34px);
+  border: 1px solid var(--line);
+  background: rgba(250, 246, 237, 0.78);
 }
 
-.tool-heading {
-  display: flex;
-  gap: 18px;
-  margin-bottom: 30px;
+.desk-panel::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  content: "";
+  opacity: 0.7;
 }
 
-.tool-heading h3 {
+.desk-panel-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 16px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.desk-panel-head h3 {
   margin: 2px 0 0;
-  font-size: 1.7rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
   letter-spacing: -0.02em;
 }
 
 .tool-number {
   color: var(--accent);
+  padding-top: 4px;
+}
+
+.checklist-card .desk-panel-head {
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
 }
 
 .tracker-head,
 .checklist-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 16px;
   font: 0.72rem var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.checklist-meta {
+  justify-content: flex-end;
+  flex-wrap: wrap;
 }
 
 .tracker-bar {
-  height: 7px;
-  margin: 12px 0 22px;
+  height: 6px;
+  margin: 12px 0 18px;
   background: var(--paper-deep);
   overflow: hidden;
 }
@@ -961,63 +1076,80 @@ input[type="checkbox"] {
   transition: width 0.35s var(--ease);
 }
 
+.booking-summary {
+  border-top: 1px solid var(--line);
+}
+
 .booking-summary-item {
-  display: block;
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  padding: 11px 24px 11px 0;
+  padding: 13px 0;
   border: 0;
-  border-bottom: 1px dotted var(--line);
+  border-bottom: 1px solid rgba(32, 35, 31, 0.08);
   color: var(--ink);
   background: transparent;
-  font-size: 0.83rem;
+  font-size: 0.9rem;
   text-align: left;
   cursor: pointer;
-  position: relative;
-  transition:
-    color 160ms ease,
-    padding-left 160ms ease;
+  transition: color 160ms ease;
+}
+
+.booking-summary-item::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  content: "";
 }
 
 .booking-summary-item::after {
-  content: "→";
-  position: absolute;
-  right: 2px;
+  content: "Open →";
   color: var(--accent);
-  transition: transform 160ms var(--ease);
+  font: 500 0.66rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
 }
 
 .booking-summary-item:hover {
   color: var(--accent-dark);
-  padding-left: 4px;
-}
-
-.booking-summary-item:hover::after {
-  transform: translateX(3px);
 }
 
 .booking-summary-item.is-done {
   color: var(--accent-dark);
 }
 
+.booking-summary-item.is-done::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
 .calc-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 12px;
 }
 
 .calc-field {
   color: var(--muted);
-  font: 0.7rem var(--mono);
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .calc-field span {
   float: right;
+  opacity: 0.75;
 }
 
 .calc-field input,
 .calc-field select {
   width: 100%;
-  margin-top: 5px;
+  margin-top: 6px;
   padding: 11px 10px;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -1040,15 +1172,16 @@ input[type="checkbox"] {
 }
 
 .calc-result {
-  margin-top: 24px;
-  padding-top: 22px;
-  border-top: 2px solid var(--ink);
+  margin-top: 22px;
+  padding: 18px 16px;
+  border: 1px solid var(--ink);
+  background: linear-gradient(135deg, rgba(185, 79, 54, 0.05), transparent 40%), var(--paper-light);
 }
 
 .result-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 .result-value {
@@ -1059,11 +1192,13 @@ input[type="checkbox"] {
 .result-label {
   color: var(--muted);
   font: 0.62rem var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .big {
-  margin-top: 20px;
-  font: 700 2rem var(--serif);
+  margin: 16px 0 0;
+  font: 700 clamp(1.6rem, 3vw, 2rem) var(--serif);
   letter-spacing: -0.03em;
 }
 
@@ -1080,15 +1215,17 @@ input[type="checkbox"] {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+  font: inherit;
 }
 
 .checklist {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
   list-style: none;
   padding: 0;
-  margin: 20px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
 }
 
 .checklist li {
@@ -1099,8 +1236,8 @@ input[type="checkbox"] {
   display: flex;
   gap: 10px;
   align-items: start;
-  padding: 10px 0;
-  font-size: 0.86rem;
+  padding: 11px 0;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
@@ -1109,31 +1246,64 @@ input[type="checkbox"] {
   text-decoration: line-through;
 }
 
+.share-card {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 24px;
+  align-items: end;
+  color: var(--paper);
+  background: linear-gradient(135deg, rgba(185, 79, 54, 0.18), transparent 42%), var(--ink);
+  border-color: transparent;
+}
+
+.share-card::before {
+  background: #dd8067;
+  opacity: 1;
+}
+
+.share-card .eyebrow,
+.share-card .tool-number {
+  color: #dd8067;
+}
+
+.share-card h3 {
+  color: var(--paper);
+}
+
 .share-intro {
-  color: var(--muted);
+  margin: 0 0 14px;
+  color: #b7b2a7;
 }
 
 .message-preview {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid rgba(241, 234, 220, 0.18);
+  border-bottom: 1px solid rgba(241, 234, 220, 0.18);
 }
 
 .message-preview summary {
-  padding: 14px 0;
+  padding: 13px 0;
   cursor: pointer;
   font-weight: 700;
+  color: var(--paper);
 }
 
 .wa-box {
-  max-height: 300px;
+  max-height: 240px;
   overflow: auto;
+  margin: 0 0 12px;
   white-space: pre-wrap;
+  color: #cfc9bb;
   font: 0.7rem / 1.65 var(--mono);
+}
+
+.share-actions {
+  display: grid;
+  gap: 10px;
 }
 
 .primary-button {
   width: 100%;
-  margin-top: 22px;
+  margin-top: 0;
   padding: 14px 18px;
   border: 1px solid var(--accent);
   color: var(--paper-light);
@@ -1153,9 +1323,9 @@ input[type="checkbox"] {
 }
 
 .copy-status {
-  min-height: 1.5em;
-  margin: 9px 0 0;
-  color: var(--muted);
+  min-height: 1.4em;
+  margin: 0;
+  color: #aaa59a;
   font-size: 0.8rem;
 }
 
@@ -1217,11 +1387,11 @@ footer .text-link:hover {
 @keyframes note-settle {
   from {
     opacity: 0;
-    transform: rotate(1deg) translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
-    transform: rotate(1deg) translateY(0);
+    transform: translateY(0);
   }
 }
 
@@ -1252,73 +1422,36 @@ footer .text-link:hover {
 }
 
 /* ── Responsive ── */
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   :root {
-    --page: min(100% - 28px, 680px);
-  }
-
-  .topbar {
-    padding-inline: 14px;
-    align-items: flex-start;
-  }
-
-  .hero {
-    min-height: 100dvh;
+    --page: min(100% - 32px, 720px);
   }
 
   .hero-grid,
   .section-heading,
-  .journey-intro,
-  .planner-grid {
+  .planner-desk {
     grid-template-columns: 1fr;
   }
 
   .hero-grid {
-    padding-top: 56px;
-    gap: 52px;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(4rem, 19vw, 7rem);
+    gap: 32px;
+    align-items: start;
+    padding: 28px 0 180px;
   }
 
   .hero-note {
-    max-width: 420px;
+    max-width: none;
+    justify-self: stretch;
   }
 
-  .section-heading,
-  .journey-intro {
-    gap: 20px;
+  .section-heading {
+    gap: 14px;
+    margin-bottom: 32px;
   }
 
-  .journey-intro .eyebrow {
-    order: -1;
-  }
-
-  .day-header {
-    grid-template-columns: 42px 1fr 20px;
-    gap: 10px;
-  }
-
-  .day-card {
-    flex-basis: calc(100vw - 42px);
-    padding: 0 18px;
-  }
-
-  .day-badge {
-    display: none;
-  }
-
-  .day-body {
-    padding-left: 52px;
-  }
-
-  .booking-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .map-frame.is-full-trip {
-    grid-template-columns: 1fr;
+  .section-heading h2,
+  .journey-heading h2 {
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
   }
 
   .overview-grid {
@@ -1338,22 +1471,37 @@ footer .text-link:hover {
   }
 
   .overview-grid article:first-child {
-    padding-left: 24px;
+    padding-left: 18px;
   }
 
   .overview-grid article:last-child {
-    padding-right: 24px;
+    padding-right: 18px;
   }
 
-  .budget-card,
-  .share-card,
-  .budget-card:hover,
-  .share-card:hover {
-    transform: none;
+  .day-header {
+    grid-template-columns: 40px minmax(0, 1fr) 18px;
+    gap: 12px;
+  }
+
+  .day-badge {
+    display: none;
+  }
+
+  .day-body {
+    padding-left: 0;
+  }
+
+  .map-frame.is-full-trip {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
   }
 
   footer {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .footer-links {
@@ -1362,84 +1510,327 @@ footer .text-link:hover {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
+  :root {
+    --page: calc(100% - 28px);
+  }
+
+  html {
+    scroll-snap-type: none;
+  }
+
+  header,
+  main > section,
+  footer {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+
   .topbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
+    position: sticky;
+    top: 0;
+    padding: 12px 14px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    gap: 10px 16px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-brand {
+    gap: 2px;
+  }
+
+  .wordmark {
+    font-size: 1rem;
   }
 
   .topbar-links {
-    gap: 14px;
-    justify-content: flex-start;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
   }
 
   .topbar-links a {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
+  }
+
+  .topbar-links a::after {
+    display: none;
+  }
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero-grid {
+    padding: 22px 0 150px;
+    gap: 28px;
+  }
+
+  .hero-kicker {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .hero-copy h1 {
-    font-size: 20vw;
+    margin: 14px 0 16px;
+    font-size: clamp(3.1rem, 15vw, 4.6rem);
+    line-height: 0.84;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-intro {
+    font-size: 1.02rem;
   }
 
   .hero-actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 20px;
   }
 
-  .map-toolbar {
-    display: block;
+  .primary-link {
+    justify-content: center;
+    min-height: 48px;
   }
 
-  .map-label {
-    margin-bottom: 10px;
+  .hero-note {
+    padding-top: 18px;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+  }
+
+  .note-quote {
+    margin: 10px 0 18px;
+    font-size: 1.28rem;
+  }
+
+  .trip-facts {
+    gap: 10px 14px;
+  }
+
+  .hero-landscape {
+    height: 140px;
+  }
+
+  main > section {
+    padding: 56px 0;
+  }
+
+  .journey-section {
+    min-height: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .journey-shell {
+    width: var(--page);
+  }
+
+  .journey-heading {
+    margin-bottom: 22px;
+  }
+
+  .journey-controls {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .days-container {
+    gap: 8px;
+  }
+
+  .day-card {
+    padding: 0 14px;
+  }
+
+  .day-header {
+    padding: 16px 0;
+    min-height: 64px;
+  }
+
+  .day-header-text h3 {
+    font-size: 1.15rem;
+  }
+
+  .day-body {
+    padding-bottom: 22px;
+  }
+
+  .route-strip {
+    margin-bottom: 18px;
+    gap: 6px;
+  }
+
+  .route-dot {
+    padding: 6px 9px;
+    font-size: 0.64rem;
+  }
+
+  .schedule-tag {
+    display: inline-block;
+    margin-left: 0;
+    margin-top: 4px;
+  }
+
+  .schedule-item {
+    grid-template-columns: 58px 1fr;
+    gap: 10px;
+    padding: 11px 0;
+  }
+
+  .food-section,
+  .stay-row {
+    padding: 14px;
+  }
+
+  .day-nav {
+    gap: 6px;
+    margin: 0 -14px;
+    padding: 0 14px 14px;
+  }
+
+  .day-pill {
+    min-width: 78px;
+    padding: 11px 10px;
   }
 
   .overview-grid {
     grid-template-columns: 1fr;
   }
 
-  .overview-grid article {
-    padding: 22px 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--line) !important;
-  }
-
-  .overview-grid article:last-child {
-    border-bottom: 0 !important;
-  }
-
+  .overview-grid article,
   .overview-grid article:first-child,
   .overview-grid article:last-child {
-    padding-left: 0;
-    padding-right: 0;
+    padding: 18px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .overview-grid article:last-child {
+    border-bottom: 0;
   }
 
   .overview-item h3 {
-    margin-top: 14px;
+    margin-top: 10px;
   }
 
-  .day-header {
-    padding: 21px 0;
-  }
-
-  .meta span {
-    display: block;
-    margin: 2px 0;
-  }
-
-  .day-body {
-    padding-left: 0;
-  }
-
-  .schedule-item {
-    grid-template-columns: 65px 1fr;
+  .overview-number {
+    font-size: clamp(2.8rem, 14vw, 4rem);
   }
 
   .calc-grid,
-  .checklist,
   .result-grid {
     grid-template-columns: 1fr;
+  }
+
+  .calc-field input,
+  .calc-field select,
+  .booking-grid input:not([type="checkbox"]) {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .map-shell {
+    padding: 12px;
+    width: calc(100% + 28px);
+    max-width: none;
+    margin-left: -14px;
+    margin-right: -14px;
+  }
+
+  .map-toolbar {
+    display: grid;
+    gap: 10px;
+  }
+
+  .map-tabs {
+    margin: 0 -4px;
+    padding-bottom: 4px;
+  }
+
+  .map-frame iframe,
+  .map-frame.is-full-trip iframe {
+    height: min(58vh, 420px);
+  }
+
+  footer {
+    padding: 48px 14px max(28px, env(safe-area-inset-bottom));
+  }
+
+  .desk-rail {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .desk-rail a {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .desk-rail a:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .desk-rail a:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .planner-desk {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "bookings"
+      "budget"
+      "checklist"
+      "brief";
+    gap: 12px;
+  }
+
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .checklist-card .desk-panel-head {
+    grid-template-columns: auto 1fr;
+  }
+
+  .checklist-meta {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  .share-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .desk-panel {
+    padding: 18px 16px 18px 18px;
+  }
+
+  .footer-title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-copy h1 {
+    font-size: 2.85rem;
+  }
+
+  .topbar-links {
+    gap: 6px;
+  }
+
+  .topbar-links a {
+    font-size: 0.74rem;
+  }
+
+  .status-chip {
+    font-size: 0.6rem;
   }
 }
 
@@ -1500,8 +1891,7 @@ footer .text-link:hover {
 
   .hero-grid,
   .section-heading,
-  .journey-intro,
-  .planner-grid {
+  .planner-desk {
     display: block;
   }
 
@@ -1516,7 +1906,7 @@ footer .text-link:hover {
   }
 
   .day-card,
-  .tool-card {
+  .desk-panel {
     break-inside: avoid;
     border-color: #aaa;
   }
