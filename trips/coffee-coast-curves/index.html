@@ -21,7 +21,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
-    <link rel="stylesheet" href="theme.css?v=fresh1" />
+    <link rel="stylesheet" href="theme.css?v=journal3" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the journey</a>
@@ -144,32 +144,49 @@
           <div class="section-heading journey-heading">
             <div>
               <p class="eyebrow">The field journal</p>
-              <h2 id="journey-title">Day by day,<br />turn by turn.</h2>
+              <h2 id="journey-title">Eight pages<br />of road ink.</h2>
+              <ul class="journal-meta" aria-label="Journal facts">
+                <li><span>Span</span><strong>Dec 25–Jan 1</strong></li>
+                <li><span>Distance</span><strong>1,720 km</strong></li>
+                <li><span>Entries</span><strong>08 days</strong></li>
+              </ul>
             </div>
             <p>
-              Open each entry for the day’s route, timings, food stops and stays. The practical bits
-              stay close to the story.
+              Open a page for the day’s route, clock, food notes and stay—spine on the left, open
+              entry on the right, like a notebook that rides with you.
             </p>
           </div>
 
-          <div class="journey-controls" aria-label="Journal navigation">
-            <p>Day <span id="currentDayNumber">01</span> <span class="day-total">/ 08</span></p>
-            <div class="journey-arrows">
-              <button
-                class="carousel-button"
-                id="previousDay"
-                type="button"
-                aria-label="Previous day"
-              >
-                ←
-              </button>
-              <button class="carousel-button" id="nextDay" type="button" aria-label="Next day">
-                →
-              </button>
-            </div>
-          </div>
+          <div class="journal-spread">
+            <aside class="journal-spine" aria-label="Journal navigation">
+              <div class="journey-controls">
+                <div class="journey-page-mark">
+                  <span class="journey-page-label">Open page</span>
+                  <p>
+                    <span id="currentDayNumber">01</span>
+                    <span class="day-total">/ 08</span>
+                  </p>
+                </div>
+                <div class="journey-arrows">
+                  <button
+                    class="carousel-button"
+                    id="previousDay"
+                    type="button"
+                    aria-label="Previous day"
+                  >
+                    ←
+                  </button>
+                  <button class="carousel-button" id="nextDay" type="button" aria-label="Next day">
+                    →
+                  </button>
+                </div>
+              </div>
+              <p class="journal-contents-label">Contents</p>
+              <ol class="journal-index" id="journalIndex"></ol>
+            </aside>
 
-          <div class="days-container" id="dayCards" aria-label="Day-by-day journal"></div>
+            <div class="days-container" id="dayCards" aria-label="Day-by-day journal"></div>
+          </div>
         </div>
       </section>
 
@@ -178,44 +195,68 @@
           <div class="section-heading planner-heading">
             <div>
               <p class="eyebrow">Before we leave</p>
-              <h2 id="plan-title">The practical desk</h2>
+              <h2 id="plan-title">The crew blotter.</h2>
             </div>
-            <p>Bookings, money and kit—saved on this device while the plan comes together.</p>
+            <p>
+              Stays, fuel money, kit and a trip brief on one desk—inked locally on this device, ready
+              for the group chat.
+            </p>
           </div>
 
           <div class="desk-surface" data-desk-panel="bookings">
             <div class="desk-rail">
-              <p class="desk-rail-label">Desk tools</p>
+              <div class="desk-rail-brand">
+                <p class="desk-rail-label">Desk drawer</p>
+                <p class="desk-rail-note">Saved on this device</p>
+                <p class="desk-rail-stamp">CCC · Dec ’25</p>
+              </div>
               <div class="desk-tabs" role="tablist" aria-label="Practical desk tools">
                 <button class="desk-tab is-active" type="button" role="tab" aria-selected="true" data-desk-tab="bookings">
                   <span class="desk-tab-num">01</span>
-                  Bookings
+                  <span class="desk-tab-copy">
+                    <strong>Bookings</strong>
+                    <em>Stays & tickets</em>
+                  </span>
                 </button>
                 <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="budget">
                   <span class="desk-tab-num">02</span>
-                  Budget
+                  <span class="desk-tab-copy">
+                    <strong>Budget</strong>
+                    <em>Fuel & food</em>
+                  </span>
                 </button>
                 <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="kit">
                   <span class="desk-tab-num">03</span>
-                  Kit
+                  <span class="desk-tab-copy">
+                    <strong>Kit</strong>
+                    <em>Pack list</em>
+                  </span>
                 </button>
                 <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="share">
                   <span class="desk-tab-num">04</span>
-                  Share
+                  <span class="desk-tab-copy">
+                    <strong>Share</strong>
+                    <em>Trip brief</em>
+                  </span>
                 </button>
+              </div>
+              <div class="desk-rail-foot">
+                <span>4 riders</span>
+                <span>7 nights</span>
               </div>
             </div>
 
             <div class="desk-workspace">
+              <div class="desk-pin" aria-hidden="true"></div>
               <article class="desk-block booking-card" id="bookings-sec" data-desk-panel-id="bookings">
                 <header class="desk-block-head">
                   <div>
-                    <p class="eyebrow">Reservations</p>
-                    <h3>Booking board</h3>
+                    <p class="eyebrow">Reservation ledger</p>
+                    <h3>Ticket stubs & stays</h3>
                   </div>
                   <div class="tracker-head">
                     <span id="trackerLabel">0 / 0 booked</span>
-                    <span id="trackerPercent">0%</span>
+                    <span class="tracker-chip" id="trackerPercent">0%</span>
                   </div>
                 </header>
                 <div
@@ -235,7 +276,7 @@
                 <header class="desk-block-head">
                   <div>
                     <p class="eyebrow">Shared costs</p>
-                    <h3>Fuel & budget</h3>
+                    <h3>Fuel ledger</h3>
                   </div>
                 </header>
                 <div class="calc-layout">
@@ -277,7 +318,7 @@
                 <header class="desk-block-head">
                   <div>
                     <p class="eyebrow">Pack light</p>
-                    <h3>Rider checklist</h3>
+                    <h3>What rides with you</h3>
                   </div>
                   <div class="checklist-meta">
                     <span id="checklistProgress">0 of 24 packed</span>
@@ -290,9 +331,9 @@
               <article class="desk-block share-card" id="wa-sec" data-desk-panel-id="share">
                 <div class="share-copy">
                   <p class="eyebrow">Send to the crew</p>
-                  <h3>Trip brief</h3>
+                  <h3>One message, whole ride</h3>
                   <p class="share-intro">
-                    A ready-to-send summary with the route, stays and important reminders.
+                    Copy a ready brief with the route, stays and the reminders that matter.
                   </p>
                 </div>
                 <div class="share-actions">
@@ -341,7 +382,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
     <script src="../../assets/data/trips.js"></script>
-    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/app.js?v=journal3"></script>
     <script>
       (() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
