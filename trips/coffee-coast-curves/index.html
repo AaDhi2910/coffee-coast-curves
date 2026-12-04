@@ -21,7 +21,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
-    <link rel="stylesheet" href="theme.css?v=journal3" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-props@1.7.23/open-props.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" />
+    <link rel="stylesheet" href="theme.css?v=journal4" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the journey</a>
@@ -152,8 +155,8 @@
               </ul>
             </div>
             <p>
-              Open a page for the day’s route, clock, food notes and stay—spine on the left, open
-              entry on the right, like a notebook that rides with you.
+              One page at a time—pick a day from the spine, then scroll the ride notes with the rest
+              of the journal.
             </p>
           </div>
 
@@ -357,8 +360,7 @@
             <h2 id="map-title">See the route</h2>
           </div>
           <p>
-            Explore the complete ride in two connected maps, or choose an individual day for a
-            closer look.
+            The full Chennai-to-Chennai loop on one map, or pick a day for a closer look.
           </p>
         </div>
         <div class="map-shell">
@@ -381,33 +383,14 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-    <script src="../../assets/data/trips.js"></script>
-    <script src="../../assets/js/app.js?v=journal3"></script>
-    <script>
-      (() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (typeof Lenis !== "function") return;
-        const lenis = new Lenis({
-          duration: 1.05,
-          smoothWheel: true,
-          touchMultiplier: 1.1
-        });
-        const tick = (time) => {
-          lenis.raf(time);
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-        document.querySelectorAll('a[href^="#"]').forEach((link) => {
-          link.addEventListener("click", (event) => {
-            const id = link.getAttribute("href");
-            if (!id || id === "#") return;
-            const target = document.querySelector(id);
-            if (!target) return;
-            event.preventDefault();
-            lenis.scrollTo(target, { offset: -12 });
-          });
-        });
-      })();
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js"></script>
+    <script src="../../assets/data/trips.js?v=fullmap1"></script>
+    <script src="../../assets/js/app.js?v=journal4"></script>
+    <script src="../../assets/js/enhance.js?v=journal4"></script>
   </body>
 </html>

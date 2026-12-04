@@ -96,20 +96,17 @@ function selectDay(index, scroll = false) {
   renderMap(index + 1);
   $("#currentDayNumber").textContent = String(index + 1).padStart(2, "0");
 
-  const card = document.getElementById(`dc-${index}`);
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (card) {
-    card.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "nearest"
-    });
-  }
-
   if (scroll) {
-    $("#journey").scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "start"
-    });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = $("#journey");
+    if (window.__cccLenis && !reduceMotion) {
+      window.__cccLenis.scrollTo(target, { offset: -12 });
+    } else {
+      target.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }
   }
 }
 
@@ -247,26 +244,21 @@ function appendMapLink(body, day) {
 function createDayCard(day, index) {
   const article = make("article", {
     id: `dc-${index}`,
-    className: `day-card${index === 0 ? " open" : ""}`
+    className: `day-card${index === 0 ? " open" : ""}`,
+    attrs: { "aria-labelledby": `day-title-${index}` }
   });
-  const header = make("button", {
-    className: "day-header",
-    attrs: {
-      type: "button",
-      "aria-expanded": String(index === 0),
-      "aria-controls": `day-panel-${index}`
-    }
-  });
-  const heading = make("span", { className: "day-header-text" });
+  if (index !== 0) article.setAttribute("hidden", "");
+
+  const header = make("header", { className: "day-header" });
+  const heading = make("div", { className: "day-header-text" });
   heading.append(
-    make("h3", { text: day.title }),
+    make("h3", { id: `day-title-${index}`, text: day.title }),
     make("span", { className: "meta", text: `${day.date} · ${day.km} km · ${day.hrs}` })
   );
   header.append(
     make("span", { className: "day-num", text: String(day.day).padStart(2, "0") }),
     heading,
-    make("span", { className: "day-badge", text: day.tag }),
-    make("span", { className: "day-chevron", text: "↓", attrs: { "aria-hidden": "true" } })
+    make("span", { className: "day-badge", text: day.tag })
   );
 
   const body = make("div", {
@@ -293,7 +285,6 @@ function createDayCard(day, index) {
   page.append(notes);
   appendMapLink(page, day);
   body.append(page);
-  header.addEventListener("click", () => toggleDay(index));
   article.append(header, body);
   return article;
 }
@@ -343,30 +334,11 @@ function renderDays() {
 
 function openDay(index) {
   $$(".day-card").forEach((dayCard, dayIndex) => {
-    if (dayIndex === index) return;
-    dayCard.classList.remove("open");
-    $(".day-header", dayCard).setAttribute("aria-expanded", "false");
+    const active = dayIndex === index;
+    dayCard.classList.toggle("open", active);
+    if (active) dayCard.removeAttribute("hidden");
+    else dayCard.setAttribute("hidden", "");
   });
-
-  const card = document.getElementById(`dc-${index}`);
-  const header = $(".day-header", card);
-  card.classList.add("open");
-  header.setAttribute("aria-expanded", "true");
-}
-
-function toggleDay(index) {
-  const card = document.getElementById(`dc-${index}`);
-  const header = $(".day-header", card);
-  const wasOpen = card.classList.contains("open");
-
-  if (wasOpen) {
-    card.classList.remove("open");
-    header.setAttribute("aria-expanded", "false");
-    return;
-  }
-
-  openDay(index);
-  selectDay(index);
 }
 
 function allBookings() {

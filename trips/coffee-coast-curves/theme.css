@@ -1,5 +1,21 @@
 /* Coffee, Coast & Curves — misty estate ledger */
 :root {
+  /* Utopia-style fluid type + space (360 → 1240) */
+  --step--1: clamp(0.78rem, 0.73rem + 0.24vw, 0.9rem);
+  --step-0: clamp(0.95rem, 0.88rem + 0.35vw, 1.125rem);
+  --step-1: clamp(1.15rem, 1.02rem + 0.62vw, 1.45rem);
+  --step-2: clamp(1.4rem, 1.18rem + 1.05vw, 1.9rem);
+  --step-3: clamp(1.7rem, 1.35rem + 1.7vw, 2.55rem);
+  --step-4: clamp(2.1rem, 1.5rem + 2.85vw, 3.5rem);
+  --step-5: clamp(2.6rem, 1.65rem + 4.5vw, 4.8rem);
+  --space-3xs: clamp(0.25rem, 0.22rem + 0.15vw, 0.35rem);
+  --space-2xs: clamp(0.5rem, 0.44rem + 0.28vw, 0.7rem);
+  --space-xs: clamp(0.75rem, 0.66rem + 0.42vw, 1.05rem);
+  --space-s: clamp(1rem, 0.88rem + 0.55vw, 1.4rem);
+  --space-m: clamp(1.5rem, 1.3rem + 0.95vw, 2.1rem);
+  --space-l: clamp(2rem, 1.65rem + 1.65vw, 3rem);
+  --space-xl: clamp(3rem, 2.4rem + 2.8vw, 4.75rem);
+
   --paper: #e8e2d4;
   --paper-light: #f5f1e7;
   --paper-deep: #d4cbb8;
@@ -18,10 +34,14 @@
   --mono: "IBM Plex Mono", monospace;
   --gutter: clamp(16px, 4vw, 28px);
   --shell: min(1100px, calc(100% - (var(--gutter) * 2)));
-  --section-y: clamp(36px, 7vh, 64px);
+  --section-y: var(--space-xl);
   --topbar-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius: 0;
+  --font-size-fluid-0: var(--step-0);
+  --font-size-fluid-1: var(--step-1);
+  --font-size-fluid-2: var(--step-2);
+  --font-size-fluid-3: var(--step-3);
 }
 
 * {
@@ -272,7 +292,8 @@ h3,
 
 .hero-copy h1 {
   margin: 0 0 16px;
-  font-size: clamp(3.2rem, 9vw, 6.4rem);
+  font-size: var(--step-5);
+  overflow: hidden;
 }
 
 .hero-copy h1 em {
@@ -387,8 +408,25 @@ main > section {
 .section-heading h2,
 .journey-intro h2 {
   margin: 8px 0 0;
-  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-size: var(--step-4);
   text-wrap: balance;
+}
+
+.section-heading h2 .line,
+.hero-copy h1 .line {
+  display: block;
+}
+
+.section-heading h2 .word,
+.hero-copy h1 .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.section-heading h2 .char,
+.hero-copy h1 .char {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 .section-heading > p {
@@ -635,19 +673,20 @@ main > section {
   display: grid;
   grid-template-columns: minmax(190px, 236px) minmax(0, 1fr);
   gap: 0;
-  min-height: min(68vh, 720px);
+  align-items: start;
   border: 1px solid rgba(241, 234, 220, 0.16);
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0 12px, transparent 12px),
     linear-gradient(90deg, rgba(179, 71, 44, 0.18), transparent 22%),
     rgba(255, 255, 255, 0.03);
-  overflow: clip;
   box-shadow:
     0 28px 60px rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .journal-spine {
+  position: sticky;
+  top: calc(var(--topbar-h) + 12px);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -733,9 +772,6 @@ main > section {
   list-style: none;
   margin: 0;
   padding: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 .journal-index-btn {
@@ -790,13 +826,7 @@ main > section {
 }
 
 .days-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  max-height: min(68vh, 720px);
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  min-width: 0;
   background:
     repeating-linear-gradient(
       0deg,
@@ -807,35 +837,26 @@ main > section {
 }
 
 .day-card {
-  border-bottom: 1px solid rgba(241, 234, 220, 0.1);
-  padding: 0 18px;
-}
-
-.day-card:last-child {
-  border-bottom: 0;
+  display: none;
+  padding: 18px 20px 28px;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 245, 0.07), rgba(255, 252, 245, 0.02));
 }
 
 .day-card.open {
-  background:
-    linear-gradient(180deg, rgba(255, 252, 245, 0.07), rgba(255, 252, 245, 0.02));
+  display: block;
+  animation: body-open 280ms var(--ease);
 }
 
 .day-header {
   width: 100%;
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto 18px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
-  padding: 16px 0;
+  padding: 4px 0 16px;
   color: inherit;
-  background: none;
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-}
-
-.day-header:hover .day-header-text h3 {
-  color: #dd8067;
+  border-bottom: 1px solid rgba(241, 234, 220, 0.12);
 }
 
 .day-num {
@@ -879,29 +900,14 @@ main > section {
   background: rgba(179, 71, 44, 0.1);
 }
 
-.day-chevron {
-  transition: transform 0.25s var(--ease);
-}
-
-.day-card.open .day-chevron {
-  transform: rotate(180deg);
-}
-
 .day-body {
-  display: none;
-  padding: 0 0 22px;
-  border-top: 1px solid rgba(241, 234, 220, 0.1);
-}
-
-.day-card.open .day-body {
-  display: block;
-  animation: body-open 280ms var(--ease);
+  padding: 0;
 }
 
 .day-page {
   display: grid;
   gap: 18px;
-  padding: 18px 4px 4px 8px;
+  padding: 18px 0 0;
 }
 
 .day-facts {
@@ -1921,10 +1927,10 @@ html.lenis body {
 @media (max-width: 860px) {
   .journal-spread {
     grid-template-columns: 1fr;
-    min-height: 0;
   }
 
   .journal-spine {
+    position: static;
     border-right: 0;
     border-bottom: 1px solid rgba(241, 234, 220, 0.12);
   }
@@ -1932,11 +1938,6 @@ html.lenis body {
   .journal-index {
     grid-auto-flow: column;
     grid-auto-columns: minmax(120px, 1fr);
-    overflow-x: auto;
-  }
-
-  .days-container {
-    max-height: none;
   }
 
   .desk-surface {
@@ -2077,7 +2078,7 @@ html.lenis body {
   }
 
   .day-header {
-    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    grid-template-columns: 40px minmax(0, 1fr);
     gap: 8px;
   }
 
@@ -2086,7 +2087,7 @@ html.lenis body {
   }
 
   .day-card {
-    padding: 0 12px;
+    padding: 14px 12px 22px;
   }
 
   .day-facts {
@@ -2158,6 +2159,84 @@ html.lenis body {
 
   .topbar-links a {
     font-size: 0.74rem;
+  }
+}
+
+/* ── Package enhancements: Swiper / PhotoSwipe / fluid helpers ── */
+.journal-index-swiper,
+.map-tabs-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.journal-index-swiper .swiper-slide {
+  width: auto;
+  min-width: 132px;
+}
+
+.map-tabs-swiper .swiper-slide {
+  width: auto;
+}
+
+.overview-swiper {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.overview-swiper .swiper-slide {
+  height: auto;
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 245, 0.55);
+}
+
+.overview-swiper .overview-lead,
+.overview-swiper .overview-item {
+  border: 0;
+  min-height: 100%;
+}
+
+.gallery-button {
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--paper-light);
+  font: 600 0.68rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gallery-button:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.map-toolbar {
+  align-items: center;
+}
+
+.pswp {
+  --pswp-bg: #121714;
+}
+
+.pswp__img {
+  background: #1a221c;
+}
+
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .desk-tab,
+  .journal-index-btn,
+  .carousel-button,
+  .map-tab,
+  .booking-summary-item {
+    min-height: 44px;
   }
 }
 

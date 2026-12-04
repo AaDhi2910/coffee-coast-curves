@@ -344,16 +344,7 @@ const DAYS = [
 const MAP_EMBEDS = [
   {
     label: "Full Trip",
-    routes: [
-      {
-        label: "Days 1–6 · Chennai to Sakleshpur",
-        src: "https://www.google.com/maps/embed?pb=!1m52!1m12!1m3!1d800000!2d77.5!3d12.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m37!3e0!4m5!1s0x3a5265ea4f7d3361%3A0x6e61a70b6571e!2sChennai!3m2!1d13.0826802!2d80.2707184!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!4m5!1s0x3ba5398065640531%3A0x8e498d4696c1a3c8!2sBylakuppe!3m2!1d12.0944!2d76.3867!4m5!1s0x3ba4982b720be1c7%3A0x480de89b82498710!2sMadikeri!3m2!1d12.4209!2d75.7382!4m5!1s0x3ba35f26a9e6975f%3A0xa44087e28d16a!2sMangaluru!3m2!1d12.9141!2d74.856!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sSakleshpur!3m2!1d12.9405!2d75.7847!5e0!3m2!1sen!2sin!4v1"
-      },
-      {
-        label: "Days 7–8 · Sakleshpur to Bengaluru to Chennai",
-        src: "https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d600000!2d77.5!3d13.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sSakleshpur!3m2!1d12.9405!2d75.7847!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!4m5!1s0x3a5265ea4f7d3361%3A0x6e61a70b6571e!2sChennai!3m2!1d13.0826802!2d80.2707184!5e0!3m2!1sen!2sin!4v1"
-      }
-    ]
+    src: "https://maps.google.com/maps?saddr=Chennai,+Tamil+Nadu&daddr=Bengaluru,+Karnataka+to:Madikeri,+Karnataka+to:Mangaluru,+Karnataka+to:Sakleshpur,+Karnataka+to:Bengaluru,+Karnataka+to:Chennai,+Tamil+Nadu&dirflg=d&output=embed"
   },
   {
     label: "D1: CHE→BLR",
