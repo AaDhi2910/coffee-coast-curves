@@ -1,52 +1,54 @@
-# Coffee, Coast & Curves
+# Road Journals
 
-A warm, editorial road journal and practical trip planner for an eight-day motorcycle route from Chennai through Karnataka’s coffee country, coast and Western Ghats.
+A lightweight, static collection of road trips by Aadhi. The generic homepage indexes individual trip journals, while each trip has its own shareable URL and can use the shared interactive planner.
 
 ## Project structure
 
-- `index.html` — semantic page structure and content shell
-- `assets/css/styles.css` — responsive editorial layout, print styles and accessibility preferences
-- `assets/data/trips.js` — itinerary, map embeds, checklist items and shareable trip brief
-- `assets/js/app.js` — itinerary rendering, maps and locally persisted planning tools
+- `index.html` — the Road Journals homepage and trip-card index
+- `trips/<trip-slug>/index.html` — an individual trip journal
+- `assets/css/home.css` — homepage presentation
+- `assets/css/styles.css` — shared trip-journal presentation
+- `assets/data/trips.js` — trip data, itineraries, maps, checklists and share text
+- `assets/js/app.js` — trip rendering and locally persisted planning tools
 
-The project is static HTML, CSS and JavaScript. It has no framework, package installation or build step.
+The site uses only HTML, CSS and JavaScript. There is no framework or build step.
 
 ## Run locally
 
-Open `index.html` directly, or serve the folder with any static server:
+Install the formatting dependency, then serve the repository root:
 
 ```sh
+npm install
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Open the homepage at `http://localhost:8000/`. To test the current journal directly, visit:
 
-## Editing
+`http://localhost:8000/trips/coffee-coast-curves/`
 
-Update trip content in `assets/data/trips.js`. Keep each day’s booking IDs unique because saved booking details use those IDs. Map views use the existing Google Maps embed URLs in `MAP_EMBEDS`.
+Serving the root is important because trip pages load shared assets through root-relative directory traversal.
 
-Edit structure in `index.html`, presentation in `assets/css/styles.css`, and interaction behavior in `assets/js/app.js`. Booking details, calculator values and checklist progress are stored only in the visitor’s browser under:
+## Add a trip
 
-- `ccc_bookings`
-- `ccc_calc`
-- `ccc_checks`
+1. Create `trips/<trip-slug>/index.html`, using an existing trip page as the structural starting point.
+2. Reference shared files from that folder as `../../assets/css/styles.css`, `../../assets/data/trips.js` and `../../assets/js/app.js`.
+3. Add the itinerary and supporting data to `assets/data/trips.js`.
+4. Register a normalized trip object in `TRIPS` and set `CURRENT_TRIP_ID` as needed by the page.
+5. Add a card to the trip index in the root `index.html`, linking to `trips/<trip-slug>/`.
 
-No personal planning data is sent to a server.
+Keep booking IDs unique. Browser storage is scoped by trip ID, and all planning data remains on the visitor’s device. Existing map views use Google Maps embed URLs in the trip data.
 
-## Adding another trip
+## Formatting
 
-Trips are registered in the `TRIPS` array at the bottom of `assets/data/trips.js`. Each trip keeps its metadata, metrics, budget defaults, bikes, itinerary days, maps, checklist and share text together.
+Format every supported project file and verify formatting with:
 
-To add a trip:
+```sh
+npm run format
+npm run format:check
+```
 
-1. Add its itinerary and supporting data in `assets/data/trips.js`.
-2. Add a new normalized object to `TRIPS`.
-3. Set `CURRENT_TRIP_ID` to the new trip’s unique `id`.
+## GitHub Pages
 
-`assets/js/app.js` reads only `currentTrip`, so maps, day cards, calculations, checklist and sharing do not need trip-specific code. Browser storage is automatically scoped by trip ID while the original trip keeps its existing storage keys.
+Configure GitHub Pages to publish from the repository root. The anticipated project URL is:
 
-## Deployment
-
-Deploy the root files and `assets/` directory to any static host. For GitHub Pages, push the repository to GitHub and configure Pages to publish from the repository root. Changes become available after the host finishes its static deployment.
-
-Live site: https://aadhi2910.github.io/coffee-coast-curves/
+https://aadhi2910.github.io/road-journals/
