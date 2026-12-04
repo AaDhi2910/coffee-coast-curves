@@ -20,7 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="theme.css?v=desk8" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the journey</a>
@@ -183,26 +183,33 @@
           </div>
 
           <div class="desk-surface" data-desk-panel="bookings">
-            <div class="desk-tabs" role="tablist" aria-label="Practical desk tools">
-              <button class="desk-tab is-active" type="button" role="tab" aria-selected="true" data-desk-tab="bookings">
-                Bookings
-              </button>
-              <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="budget">
-                Budget
-              </button>
-              <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="kit">
-                Kit
-              </button>
-              <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="share">
-                Share
-              </button>
+            <div class="desk-rail">
+              <p class="desk-rail-label">Desk tools</p>
+              <div class="desk-tabs" role="tablist" aria-label="Practical desk tools">
+                <button class="desk-tab is-active" type="button" role="tab" aria-selected="true" data-desk-tab="bookings">
+                  <span class="desk-tab-num">01</span>
+                  Bookings
+                </button>
+                <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="budget">
+                  <span class="desk-tab-num">02</span>
+                  Budget
+                </button>
+                <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="kit">
+                  <span class="desk-tab-num">03</span>
+                  Kit
+                </button>
+                <button class="desk-tab" type="button" role="tab" aria-selected="false" data-desk-tab="share">
+                  <span class="desk-tab-num">04</span>
+                  Share
+                </button>
+              </div>
             </div>
 
-            <div class="desk-pair">
+            <div class="desk-workspace">
               <article class="desk-block booking-card" id="bookings-sec" data-desk-panel-id="bookings">
                 <header class="desk-block-head">
                   <div>
-                    <p class="eyebrow">01 · Reservations</p>
+                    <p class="eyebrow">Reservations</p>
                     <h3>Booking board</h3>
                   </div>
                   <div class="tracker-head">
@@ -226,7 +233,7 @@
               <article class="desk-block budget-card" id="calc-sec" data-desk-panel-id="budget">
                 <header class="desk-block-head">
                   <div>
-                    <p class="eyebrow">02 · Shared costs</p>
+                    <p class="eyebrow">Shared costs</p>
                     <h3>Fuel & budget</h3>
                   </div>
                 </header>
@@ -264,39 +271,39 @@
                   <div class="calc-result" id="calcResult" aria-live="polite"></div>
                 </div>
               </article>
-            </div>
 
-            <article class="desk-block checklist-card" id="checklist-sec" data-desk-panel-id="kit">
-              <header class="desk-block-head">
-                <div>
-                  <p class="eyebrow">03 · Pack light</p>
-                  <h3>Rider checklist</h3>
-                </div>
-                <div class="checklist-meta">
-                  <span id="checklistProgress">0 of 24 packed</span>
-                  <button class="text-button" id="clearChecklist" type="button">Clear all</button>
-                </div>
-              </header>
-              <ul class="checklist" id="checklist"></ul>
-            </article>
+              <article class="desk-block checklist-card" id="checklist-sec" data-desk-panel-id="kit">
+                <header class="desk-block-head">
+                  <div>
+                    <p class="eyebrow">Pack light</p>
+                    <h3>Rider checklist</h3>
+                  </div>
+                  <div class="checklist-meta">
+                    <span id="checklistProgress">0 of 24 packed</span>
+                    <button class="text-button" id="clearChecklist" type="button">Clear all</button>
+                  </div>
+                </header>
+                <ul class="checklist" id="checklist"></ul>
+              </article>
 
-            <article class="desk-block share-card" id="wa-sec" data-desk-panel-id="share">
-              <header class="desk-block-head">
-                <div>
-                  <p class="eyebrow">04 · Send to the crew</p>
+              <article class="desk-block share-card" id="wa-sec" data-desk-panel-id="share">
+                <div class="share-copy">
+                  <p class="eyebrow">Send to the crew</p>
                   <h3>Trip brief</h3>
+                  <p class="share-intro">
+                    A ready-to-send summary with the route, stays and important reminders.
+                  </p>
                 </div>
-                <button class="primary-button copy-btn" type="button">Copy trip brief</button>
-              </header>
-              <p class="share-intro">
-                A ready-to-send summary with the route, stays and important reminders.
-              </p>
-              <details class="message-preview">
-                <summary>Preview the full message</summary>
-                <pre class="wa-box" id="waBox"></pre>
-              </details>
-              <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-            </article>
+                <div class="share-actions">
+                  <button class="primary-button copy-btn" type="button">Copy trip brief</button>
+                  <details class="message-preview">
+                    <summary>Preview the full message</summary>
+                    <pre class="wa-box" id="waBox"></pre>
+                  </details>
+                  <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
