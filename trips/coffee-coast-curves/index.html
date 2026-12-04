@@ -13,6 +13,9 @@
       property="og:description"
       content="Eight days, four riders and 1,720 kilometres across South India."
     />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
     <title>Coffee, Coast & Curves — A road journal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +27,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-props@1.7.23/open-props.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" />
-    <link rel="stylesheet" href="theme.css?v=journal4" />
+    <link rel="stylesheet" href="theme.css?v=pwa1" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the journey</a>
@@ -346,6 +349,19 @@
                     <pre class="wa-box" id="waBox"></pre>
                   </details>
                   <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+                  <div class="plan-transfer">
+                    <p class="plan-transfer-label">Backup this device’s plan</p>
+                    <div class="plan-transfer-actions">
+                      <button class="secondary-button" id="exportPlan" type="button">
+                        Export plan JSON
+                      </button>
+                      <label class="secondary-button file-button">
+                        Import plan
+                        <input id="importPlan" type="file" accept="application/json,.json" hidden />
+                      </label>
+                    </div>
+                    <p class="plan-transfer-status" id="planTransferStatus" role="status" aria-live="polite"></p>
+                  </div>
                 </div>
               </article>
             </div>
@@ -390,7 +406,8 @@
     <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js"></script>
     <script src="../../assets/data/trips.js?v=fullmap1"></script>
-    <script src="../../assets/js/app.js?v=journal4"></script>
+    <script src="../../assets/js/app.js?v=pwa1"></script>
     <script src="../../assets/js/enhance.js?v=journal4"></script>
+    <script src="../../assets/js/pwa.js?v=pwa1"></script>
   </body>
 </html>
