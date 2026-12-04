@@ -27,27 +27,37 @@
 
     <header class="hero" id="top">
       <nav class="topbar" aria-label="Primary navigation">
-        <a class="wordmark" href="#top" aria-label="Coffee, Coast and Curves, home">
-          <span>Coffee, Coast & Curves</span>
-        </a>
+        <div class="topbar-brand">
+          <a class="journals-link" href="../../">Road Journals</a>
+          <a class="wordmark" href="#top" aria-label="Coffee, Coast and Curves, home">
+            Coffee, Coast & Curves
+          </a>
+        </div>
         <div class="topbar-links">
           <a href="#route">Route</a>
           <a href="#journey">Journal</a>
           <a href="#plan">Plan</a>
+          <a href="#map-title">Maps</a>
         </div>
       </nav>
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Chennai to the Western Ghats · Dec 25–Jan 1</p>
+          <div class="hero-kicker">
+            <p class="eyebrow">Chennai to the Western Ghats · Dec 25–Jan 1</p>
+            <span class="status-chip">In progress</span>
+          </div>
           <h1>Coffee,<br /><em>coast</em> & curves.</h1>
           <p class="hero-intro">
             Four friends ride west in search of misty estates, coastal food and the best roads
             between here and New Year’s Eve.
           </p>
-          <a class="text-link hero-link" href="#route"
-            >Follow the route <span aria-hidden="true">↓</span></a
-          >
+          <div class="hero-actions">
+            <a class="primary-link" href="#route"
+              >Follow the route <span aria-hidden="true">↓</span></a
+            >
+            <a class="text-link" href="#journey">Open the journal</a>
+          </div>
         </div>
 
         <aside class="hero-note" aria-label="Trip overview">
@@ -290,7 +300,10 @@
     <footer>
       <p class="footer-title">Coffee, Coast & Curves</p>
       <p>Planned & built by Aadhi</p>
-      <a class="text-link" href="#top">Back to the beginning ↑</a>
+      <div class="footer-links">
+        <a class="text-link" href="../../">All journals</a>
+        <a class="text-link" href="#top">Back to the beginning ↑</a>
+      </div>
     </footer>
 
     <script src="../../assets/data/trips.js"></script>
