@@ -1,0 +1,13 @@
+{
+  "name": "road-journals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static multi-trip collection of road journals and planners.",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4"
+  }
+}
