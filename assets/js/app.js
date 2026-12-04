@@ -549,6 +549,25 @@ async function copyTripBrief() {
   }
 }
 
+function bindDeskTabs() {
+  const desk = $(".desk-surface");
+  if (!desk) return;
+
+  const tabs = $$(".desk-tab", desk);
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const panel = tab.dataset.deskTab;
+      if (!panel) return;
+      desk.dataset.deskPanel = panel;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    });
+  });
+}
+
 function initialise() {
   $("#currentDayNumber").textContent = "01";
   const dayTotal = $(".day-total");
@@ -562,6 +581,7 @@ function initialise() {
   bindBookings();
   bindCalculator();
   renderChecklist();
+  bindDeskTabs();
   $("#waBox").textContent = currentTrip.shareText;
   $(".copy-btn").addEventListener("click", copyTripBrief);
 }
