@@ -605,6 +605,111 @@ async function copyTripBrief() {
   }
 }
 
+function collectPlanExport() {
+  const bookings = {};
+  allBookings().forEach((booking) => {
+    const fields = bookingFields(booking);
+    bookings[booking.id] = {
+      name: fields.name.value,
+      ref: fields.reference.value,
+      ok: fields.checked.checked
+    };
+  });
+  return {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    tripId: currentTrip.id,
+    tripTitle: currentTrip.title || currentTrip.name || "Coffee, Coast & Curves",
+    bookings,
+    calculator: calculatorValues(),
+    checklist: readStorage(STORAGE.checks)
+  };
+}
+
+function setPlanStatus(message) {
+  const status = $("#planTransferStatus");
+  if (status) status.textContent = message;
+}
+
+function exportPlan() {
+  const payload = collectPlanExport();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const stamp = payload.exportedAt.slice(0, 10);
+  const link = make("a", {
+    attrs: {
+      href: URL.createObjectURL(blob),
+      download: `road-journal-plan-${stamp}.json`
+    }
+  });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(link.href);
+  setPlanStatus("Plan downloaded. Share the file with the crew or keep it as a backup.");
+}
+
+function applyImportedPlan(data) {
+  if (!data || typeof data !== "object") throw new Error("Invalid plan file");
+  if (data.tripId && data.tripId !== currentTrip.id) {
+    throw new Error("This file belongs to a different trip");
+  }
+
+  if (data.bookings && typeof data.bookings === "object") {
+    writeStorage(STORAGE.bookings, data.bookings);
+    loadBookings();
+  }
+
+  if (data.calculator && typeof data.calculator === "object") {
+    writeStorage(STORAGE.calculator, data.calculator);
+    const keys = ["mil", "pet", "riders", "bikes", "stay", "food"];
+    CALCULATOR_IDS.forEach((id, index) => {
+      const key = keys[index];
+      if (data.calculator[key] != null) {
+        document.getElementById(id).value = data.calculator[key];
+      }
+    });
+    calculateBudget();
+  }
+
+  if (data.checklist && typeof data.checklist === "object") {
+    writeStorage(STORAGE.checks, data.checklist);
+    checklistState = data.checklist;
+    $$("[data-check-index]").forEach((input) => {
+      const checked = Boolean(checklistState[input.dataset.checkIndex]);
+      input.checked = checked;
+      input.closest("li")?.classList.toggle("done", checked);
+    });
+    updateChecklistProgress();
+  }
+
+  setPlanStatus("Plan imported into this device.");
+}
+
+async function importPlanFile(file) {
+  const text = await file.text();
+  const data = JSON.parse(text);
+  applyImportedPlan(data);
+}
+
+function bindPlanTransfer() {
+  const exportBtn = $("#exportPlan");
+  const importInput = $("#importPlan");
+  if (!exportBtn || !importInput) return;
+
+  exportBtn.addEventListener("click", exportPlan);
+  importInput.addEventListener("change", async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      await importPlanFile(file);
+    } catch {
+      setPlanStatus("Could not import that file. Use a Road Journals plan JSON export.");
+    } finally {
+      importInput.value = "";
+    }
+  });
+}
+
 function bindDeskTabs() {
   const desk = $(".desk-surface");
   if (!desk) return;
@@ -638,6 +743,7 @@ function initialise() {
   bindCalculator();
   renderChecklist();
   bindDeskTabs();
+  bindPlanTransfer();
   $("#waBox").textContent = currentTrip.shareText;
   $(".copy-btn").addEventListener("click", copyTripBrief);
 }

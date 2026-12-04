@@ -1749,11 +1749,59 @@ input[type="checkbox"] {
   width: 100%;
 }
 
+.secondary-button,
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(241, 234, 220, 0.28);
+  background: transparent;
+  color: var(--paper-light);
+  font: 650 0.78rem var(--sans);
+  cursor: pointer;
+}
+
+.secondary-button:hover,
+.file-button:hover {
+  border-color: #dd8067;
+  color: #dd8067;
+}
+
+.plan-transfer {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(241, 234, 220, 0.14);
+  display: grid;
+  gap: 10px;
+}
+
+.plan-transfer-label {
+  margin: 0;
+  color: #dd8067;
+  font: 500 0.62rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.plan-transfer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.plan-transfer-status,
 .copy-status {
   min-height: 1.2em;
-  margin: 8px 0 0;
+  margin: 0;
   color: #aaa59a;
   font-size: 0.8rem;
+}
+
+.copy-status {
+  margin: 8px 0 0;
 }
 
 .clipboard-fallback {
