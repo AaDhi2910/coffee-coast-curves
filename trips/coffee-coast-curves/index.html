@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An eight-day motorcycle journal from Chennai through Karnataka's coffee country, coast and Western Ghats."
+    />
+    <meta name="theme-color" content="#f1eadc" />
+    <meta property="og:title" content="Coffee, Coast & Curves" />
+    <meta
+      property="og:description"
+      content="Eight days, four riders and 1,720 kilometres across South India."
+    />
+    <title>Coffee, Coast & Curves — A road journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the journey</a>
+
+    <header class="hero" id="top">
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="wordmark" href="#top" aria-label="Coffee, Coast and Curves, home">
+          <span>Coffee, Coast & Curves</span>
+        </a>
+        <div class="topbar-links">
+          <a href="#route">Route</a>
+          <a href="#journey">Journal</a>
+          <a href="#plan">Plan</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Chennai to the Western Ghats · Dec 25–Jan 1</p>
+          <h1>Coffee,<br /><em>coast</em> & curves.</h1>
+          <p class="hero-intro">
+            Four friends ride west in search of misty estates, coastal food and the best roads
+            between here and New Year’s Eve.
+          </p>
+          <a class="text-link hero-link" href="#route"
+            >Follow the route <span aria-hidden="true">↓</span></a
+          >
+        </div>
+
+        <aside class="hero-note" aria-label="Trip overview">
+          <p class="note-kicker">Field note 01</p>
+          <p class="note-quote">“Take the long road. Stop for coffee.”</p>
+          <dl class="trip-facts">
+            <div>
+              <dt>Distance</dt>
+              <dd>1,720 km</dd>
+            </div>
+            <div>
+              <dt>Duration</dt>
+              <dd>8 days</dd>
+            </div>
+            <div>
+              <dt>Riders</dt>
+              <dd>4 friends</dd>
+            </div>
+            <div>
+              <dt>High roads</dt>
+              <dd>3 ghats</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="hero-landscape" aria-hidden="true">
+        <svg viewBox="0 0 1440 340" preserveAspectRatio="none">
+          <path
+            class="ridge ridge-back"
+            d="M0 224C154 142 246 178 347 134c119-52 204 75 330 10 119-61 208 22 302-30 118-65 242-22 461-72v298H0Z"
+          />
+          <path
+            class="ridge ridge-front"
+            d="M0 270c164-57 252-10 386-71 112-51 189 52 327 1 152-57 222 50 367-1 116-41 231 7 360-16v157H0Z"
+          />
+          <path class="road" d="M588 340c66-93 99-139 185-175 65-27 79-55 90-86" />
+        </svg>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="route-section" id="route" aria-labelledby="route-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">At a glance</p>
+            <h2 id="route-title">The whole ride,<br />in one minute</h2>
+          </div>
+          <p>
+            A Christmas morning departure, two coffee-country bases, a coastal turn and New Year’s
+            Eve in Bengaluru before the ride home.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="overview-lead">
+            <p class="overview-number">1,720</p>
+            <p class="overview-unit">kilometres across Tamil Nadu and Karnataka</p>
+          </article>
+          <article class="overview-item">
+            <span class="overview-index">01</span>
+            <h3>7 nights</h3>
+            <p>Bengaluru, Madikeri, Mangaluru and Sakleshpur.</p>
+          </article>
+          <article class="overview-item">
+            <span class="overview-index">02</span>
+            <h3>3 great ghats</h3>
+            <p>Sampaje, Charmadi and the forest road to Bisle.</p>
+          </article>
+          <article class="overview-item">
+            <span class="overview-index">03</span>
+            <h3>4 riders</h3>
+            <p>One shared plan, four bikes and plenty of coffee stops.</p>
+          </article>
+        </div>
+
+        <p class="day-nav-label">Jump to a day</p>
+        <nav class="day-nav" id="dayNav" aria-label="Choose an itinerary day"></nav>
+      </section>
+
+      <section class="journey-section" id="journey" aria-labelledby="journey-title">
+        <div class="journey-intro">
+          <p class="eyebrow">The field journal</p>
+          <h2 id="journey-title">Day by day,<br />turn by turn.</h2>
+          <p>
+            Open each entry for the day’s route, timings, food stops and stays. The practical bits
+            are kept close to the story.
+          </p>
+        </div>
+        <div class="journey-controls" aria-label="Journal carousel controls">
+          <p><span id="currentDayNumber">01</span> / 08</p>
+          <div>
+            <button
+              class="carousel-button"
+              id="previousDay"
+              type="button"
+              aria-label="Previous day"
+            >
+              ←
+            </button>
+            <button class="carousel-button" id="nextDay" type="button" aria-label="Next day">
+              →
+            </button>
+          </div>
+        </div>
+        <div class="days-container" id="dayCards" aria-label="Day-by-day journal carousel"></div>
+      </section>
+
+      <section class="planner" id="plan" aria-labelledby="plan-title">
+        <div class="section-heading planner-heading">
+          <div>
+            <p class="eyebrow">Before we leave</p>
+            <h2 id="plan-title">The practical desk</h2>
+          </div>
+          <p>Bookings, money and kit—all saved on this device while the plan comes together.</p>
+        </div>
+
+        <div class="planner-grid">
+          <article class="tool-card booking-card" id="bookings-sec">
+            <div class="tool-heading">
+              <span class="tool-number">01</span>
+              <div>
+                <p class="eyebrow">Reservations</p>
+                <h3>Booking board</h3>
+              </div>
+            </div>
+            <div class="tracker-head">
+              <span id="trackerLabel">0 / 0 booked</span>
+              <span id="trackerPercent">0%</span>
+            </div>
+            <div
+              class="tracker-bar"
+              role="progressbar"
+              aria-label="Booking completion"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="tracker-fill" id="trackerFill"></div>
+            </div>
+            <div id="bookingSummary" class="booking-summary"></div>
+          </article>
+
+          <article class="tool-card budget-card" id="calc-sec">
+            <div class="tool-heading">
+              <span class="tool-number">02</span>
+              <div>
+                <p class="eyebrow">Shared costs</p>
+                <h3>Fuel & budget</h3>
+              </div>
+            </div>
+            <div class="calc-grid">
+              <label class="calc-field"
+                >Bike preset
+                <select id="bikePreset">
+                  <option value="">Custom mileage</option>
+                </select>
+              </label>
+              <label class="calc-field"
+                >Mileage <span>km/l</span
+                ><input type="number" id="calcMil" value="35" min="10" max="80"
+              /></label>
+              <label class="calc-field"
+                >Petrol price <span>₹/l</span><input type="number" id="calcPet" value="102" min="1"
+              /></label>
+              <label class="calc-field"
+                >Riders<input type="number" id="calcRiders" value="4" min="1" max="10"
+              /></label>
+              <label class="calc-field"
+                >Bikes<input type="number" id="calcBikes" value="4" min="1" max="10"
+              /></label>
+              <label class="calc-field"
+                >Stay / night <span>₹</span><input type="number" id="calcStay" value="2500" min="0"
+              /></label>
+              <label class="calc-field"
+                >Food / day / person <span>₹</span
+                ><input type="number" id="calcFood" value="800" min="0"
+              /></label>
+            </div>
+            <div class="calc-result" id="calcResult" aria-live="polite"></div>
+          </article>
+
+          <article class="tool-card checklist-card" id="checklist-sec">
+            <div class="tool-heading">
+              <span class="tool-number">03</span>
+              <div>
+                <p class="eyebrow">Pack light</p>
+                <h3>Rider checklist</h3>
+              </div>
+            </div>
+            <div class="checklist-meta">
+              <span id="checklistProgress">0 of 24 packed</span
+              ><button class="text-button" id="clearChecklist" type="button">Clear all</button>
+            </div>
+            <ul class="checklist" id="checklist"></ul>
+          </article>
+
+          <article class="tool-card share-card" id="wa-sec">
+            <div class="tool-heading">
+              <span class="tool-number">04</span>
+              <div>
+                <p class="eyebrow">Send to the crew</p>
+                <h3>Trip brief</h3>
+              </div>
+            </div>
+            <p class="share-intro">
+              A ready-to-send summary with the route, stays and important reminders.
+            </p>
+            <details class="message-preview">
+              <summary>Preview the full message</summary>
+              <pre class="wa-box" id="waBox"></pre>
+            </details>
+            <button class="primary-button copy-btn" type="button">Copy trip brief</button>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-section-bottom" aria-labelledby="map-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Every road, mapped</p>
+            <h2 id="map-title">See the route</h2>
+          </div>
+          <p>
+            Explore the complete ride in two connected maps, or choose an individual day for a
+            closer look.
+          </p>
+        </div>
+        <div class="map-shell">
+          <div class="map-toolbar">
+            <p class="map-label">Route view</p>
+            <div class="map-tabs" id="mapTabs" role="tablist" aria-label="Map routes"></div>
+          </div>
+          <div id="map" class="map-frame" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer-title">Coffee, Coast & Curves</p>
+      <p>Planned & built by Aadhi</p>
+      <a class="text-link" href="#top">Back to the beginning ↑</a>
+    </footer>
+
+    <script src="../../assets/data/trips.js"></script>
+    <script src="../../assets/js/app.js"></script>
+  </body>
+</html>
